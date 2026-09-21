@@ -1,0 +1,69 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "safari-profiles",
+  "title": "Safari Profiles",
+  "description": "Search your Safari profiles and jump to an open profile window, or open a new one.",
+  "icon": "command-icon.png",
+  "author": "endgor",
+  "categories": [
+    "Applications",
+    "Productivity"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "index",
+      "title": "Search Safari Profiles",
+      "subtitle": "Safari",
+      "description": "List Safari profiles. Focus an open profile window, or open a new one.",
+      "mode": "view"
+    },
+    {
+      "name": "open-profile",
+      "title": "Open Safari Profile",
+      "subtitle": "Safari",
+      "description": "Focus a Safari profile window by name, or open a new one.",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "profile",
+          "placeholder": "Profile",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "sync",
+      "title": "Sync Safari Profile Commands",
+      "subtitle": "Safari",
+      "description": "Regenerate one root-search command per Safari profile.",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "closeAfterAction",
+      "title": "Behaviour",
+      "label": "Close the launcher after switching",
+      "description": "Dismiss the palette as soon as a profile window is focused or opened.",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.103.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.10",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "ray build -e dist -o build && npm run sync",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-profiles.mjs"
+  }
+}
